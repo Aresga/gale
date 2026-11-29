@@ -6,6 +6,12 @@ use serde_json::json;
 #[derive(Debug)]
 pub struct CommandError(eyre::Error);
 
+impl CommandError {
+    pub fn into_report(self) -> eyre::Error {
+        self.0
+    }
+}
+
 impl Serialize for CommandError {
     fn serialize<S>(&self, serializer: S) -> StdResult<S::Ok, S::Error>
     where

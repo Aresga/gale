@@ -160,6 +160,55 @@ Updating Gale can be done from the in-app updater UI.
 
 Want to build it from source? See the [wiki](https://github.com/Kesomannen/gale/wiki/building-from-source).
 
+## Command line usage
+
+Gale can run operations without opening the web interface. This is intended for
+scripts and automation; add `--json` for compact machine-readable output.
+
+```bash
+# List games and profiles
+gale --no-gui games list
+gale --no-gui profiles list
+
+# Select a game/profile and create a profile
+gale --no-gui --game lethal-company profile create Testing
+gale --no-gui --game lethal-company profile select Testing
+
+# Inspect, search and manage mods
+gale --no-gui mods list
+gale --no-gui mods search minimap
+gale --no-gui mod inspect author-mod
+gale --no-gui mod install author-mod
+gale --no-gui mod install-local ./mod.zip
+gale --no-gui mod enable author-mod
+gale --no-gui mod update
+gale --no-gui mod remove author-mod --yes
+
+# Import/export and inspect configuration
+gale --no-gui profile export ./exports
+gale --no-gui profile import ./profile.r2z
+gale --no-gui config list
+
+# Launch the selected profile
+gale --no-gui launch
+
+# Start a persistent interactive shell
+gale --no-gui --shell
+```
+
+The older `-g/--game`, `-p/--profile`, `-i/--install` and `-l/--launch`
+options remain supported.
+
+The interactive shell accepts the same commands without restarting Gale:
+
+```text
+gale> use game valheim
+gale> use profile comfyValheimServer
+gale> mods list
+gale> mod inspect Author-Mod
+gale> exit
+```
+
 ## Screenshots
 
 _Profile_

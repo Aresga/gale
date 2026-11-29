@@ -35,6 +35,8 @@ pub mod update;
 mod actions;
 mod query;
 
+pub use actions::ActionResult;
+
 pub fn setup(data: db::SaveData, prefs: &Prefs, db: &Db, app: &AppHandle) -> Result<ModManager> {
     actions::setup(app)?;
 

@@ -175,7 +175,7 @@ pub enum ImportConfigOption {
     None,
 }
 
-pub(super) async fn import_profile(
+pub async fn import_profile(
     data: ImportData,
     options: ImportOptions,
     install_options: InstallOptions,

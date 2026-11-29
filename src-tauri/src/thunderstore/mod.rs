@@ -386,11 +386,13 @@ impl Thunderstore {
 
         self.fetch_cancel_token = CancellationToken::new();
 
-        tauri::async_runtime::spawn(fetch::fetch_package_loop(
-            game,
-            app,
-            self.fetch_cancel_token.clone(),
-        ));
+        if !std::env::args().any(|arg| arg == "--no-gui") {
+            tauri::async_runtime::spawn(fetch::fetch_package_loop(
+                game,
+                app,
+                self.fetch_cancel_token.clone(),
+            ));
+        }
     }
 
     pub fn backend(&self, backend: Backend) -> &ThunderstoreBackend {
