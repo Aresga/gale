@@ -469,6 +469,12 @@ impl ManagedGame {
         let shortcut_path =
             desktop_path.join(format!("gale-{}-{}.desktop", self.game.name, profile.name));
 
+        #[cfg(target_os = "macos")]
+        let shortcut_path = desktop_path.join(format!(
+            "Gale - {} - {}.command",
+            self.game.name, profile.name
+        ));
+
         if shortcut_path.exists() {
             bail!("shortcut already exists");
         }
@@ -534,6 +540,11 @@ impl ManagedGame {
 
             std::fs::set_permissions(&shortcut_path, PermissionsExt::from_mode(0o755))
                 .context("failed to set permissions on desktop file")?;
+        }
+
+        #[cfg(target_os = "macos")]
+        {
+            bail!("desktop shortcuts are not supported on macOS yet");
         }
 
         Ok(())

@@ -153,6 +153,13 @@ fn create_base_steam_command() -> Result<Command> {
     Ok(Command::new(path))
 }
 
+#[cfg(target_os = "macos")]
+fn create_base_steam_command() -> Result<Command> {
+    let mut command = Command::new("/usr/bin/open");
+    command.args(["-a", "Steam", "--args"]);
+    Ok(command)
+}
+
 #[cfg(target_os = "linux")]
 fn locate_steam_script() -> Result<PathBuf> {
     use crate::util::fs::PathExt;

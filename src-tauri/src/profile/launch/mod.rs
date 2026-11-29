@@ -224,6 +224,9 @@ impl ManagedGame {
         #[cfg(target_os = "windows")]
         let is_proton = false;
 
+        #[cfg(target_os = "macos")]
+        let is_proton = false;
+
         if is_proton {
             info!("game appears to be running under proton, using proton launch method");
         }

@@ -30,3 +30,10 @@ pub async fn system_accent() -> Result<Option<Color>> {
 
     Ok(Some(Color(color.R, color.G, color.B, 255)))
 }
+
+#[cfg(target_os = "macos")]
+pub async fn system_accent() -> Result<Option<Color>> {
+    // macOS accent-color integration is not implemented yet. The frontend
+    // already has a fallback when no system accent is available.
+    Ok(None)
+}
